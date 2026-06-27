@@ -1,0 +1,43 @@
+# 🧟 ZombieCoder — .gitignore
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+.next/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3
+.zombiecoder/
+logs/
+transport/status.html
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Test outputs (keep test script, ignore generated reports)
+test/agent-test-report.json
+test/documentation/*.html
+!test/documentation/README.md
+
+# Temp
+/tmp/
+*.tmp
