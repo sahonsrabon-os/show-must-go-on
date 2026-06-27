@@ -41,3 +41,21 @@ test/documentation/*.html
 # Temp
 /tmp/
 *.tmp
+
+# Secrets
+.env.backup
+.env
+
+# Large binaries (>50MB)
+embedding/bin/qdrant/
+embedding/*.gguf
+embedding/*.safetensors
+
+# Logs
+*.log
+startup-error.log
+startup-out.log
+
+# Runtime
+agent_memory.db*
+transport/pids/

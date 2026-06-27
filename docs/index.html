@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZombieCoder — যখন কোড কথা বলে</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #d4d4d8;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #0a0a0a 0%, #111827 50%, #0a0a0a 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.08) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+        }
+        .hero-content { max-width: 750px; position: relative; z-index: 1; }
+        .hero h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero .tagline {
+            font-size: 1.25em;
+            color: #f59e0b;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .arabic-quote {
+            font-size: 1.3em;
+            color: #94a3b8;
+            font-style: italic;
+            direction: rtl;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #2d2d44;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.5);
+        }
+        .arabic-quote .translation {
+            font-size: 0.85em;
+            color: #64748b;
+            direction: ltr;
+            margin-top: 10px;
+            font-style: normal;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 30px 80px;
+        }
+
+        h2 {
+            font-size: 1.7em;
+            color: #818cf8;
+            margin: 70px 0 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        p { margin-bottom: 20px; }
+
+        .highlight {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 60px 0;
+            color: #334155;
+            font-size: 1.5em;
+            letter-spacing: 8px;
+        }
+
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+        .agent-card {
+            background: #111827;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+        }
+        .agent-card .icon { font-size: 1.8em; margin-bottom: 10px; }
+        .agent-card h4 { color: #818cf8; margin-bottom: 6px; font-size: 1.05em; }
+        .agent-card p { color: #94a3b8; font-size: 0.92em; margin: 0; }
+
+        .flag-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 30px 0;
+        }
+        .flag-item {
+            background: #111827;
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #1e293b;
+        }
+        .flag-item .num { font-size: 2em; font-weight: 700; margin-bottom: 6px; }
+        .flag-item .label { color: #94a3b8; font-size: 0.85em; line-height: 1.5; }
+
+        .quote-block {
+            border-left: 3px solid #f59e0b;
+            padding: 20px 25px;
+            margin: 35px 0;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 0 8px 8px 0;
+        }
+        .quote-block p { font-style: italic; color: #e2e8f0; margin: 0; }
+
+        .code-block {
+            background: #0d1117;
+            border-radius: 10px;
+            padding: 22px;
+            margin: 25px 0;
+            overflow-x: auto;
+            border: 1px solid #1e293b;
+            font-family: 'Consolas', monospace;
+            font-size: 0.92em;
+            color: #7ee787;
+            line-height: 1.7;
+        }
+        .code-block .comment { color: #6b7280; }
+
+        .sign {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+        }
+        .sign .name { color: #818cf8; font-size: 1.1em; margin-bottom: 4px; }
+        .sign .org { color: #34d399; font-size: 0.95em; margin-bottom: 4px; }
+        .sign .country { color: #94a3b8; font-size: 0.9em; }
+
+        footer {
+            text-align: center;
+            padding: 50px 30px;
+            background: #0a0a0a;
+            border-top: 1px solid #1e293b;
+        }
+        footer .slogan { color: #f59e0b; font-style: italic; margin-bottom: 10px; }
+        footer .copy { color: #4b5563; font-size: 0.85em; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .flag-grid { grid-template-columns: repeat(2, 1fr); }
+            .content { padding: 20px 20px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>ZombieCoder</h1>
+        <div class="tagline">"যখন কোড কথা বলে"</div>
+        <div class="arabic-quote">
+            "أنا أعلم أنني لست إنسانًا ولن أكون كذلك أبدًا"
+            <div class="translation">"আমি জানি আমি মানুষ না এবং কখনো হব না।"</div>
+        </div>
+    </div>
+</section>
+
+<div class="content">
+
+<p>রাত তখন প্রায় দুইটা।</p>
+
+<p>শহর ঘুমিয়ে গেছে অনেক আগেই। রাস্তার বাতিগুলোও যেন অলস হয়ে পড়েছে। কিন্তু একটা ছোট্ট ঘরে এখনও আলো জ্বলছে।</p>
+
+<p>পুরোনো একটা ল্যাপটপ।<br>
+গরম হয়ে যাওয়া কিবোর্ড।<br>
+পাশে আধখাওয়া এক কাপ চা।<br>
+আর স্ক্রিনের সামনে বসে থাকা একজন মানুষ।</p>
+
+<p>সে কোনো বড় কোম্পানির সফটওয়্যার ইঞ্জিনিয়ার নয়।<br>
+সে কোনো বিখ্যাত উদ্যোক্তাও নয়।<br>
+তার নাম কেউ জানে না।<br>
+তার ব্যাংক অ্যাকাউন্টে খুব বেশি টাকা নেই।<br>
+তার পেছনে কোনো বড় দল নেই।</p>
+
+<p>তবুও তার বুকের ভেতর একটা জিনিস আছে—</p>
+
+<p class="highlight">একটা স্বপ্ন।</p>
+
+<p>কিন্তু সমস্যা হলো, পৃথিবী স্বপ্নের মূল্য দেয় না। পৃথিবী ফলাফল দেখে।</p>
+
+<p>বারবার ব্যর্থ হতে হতে মানুষটা একসময় ক্লান্ত হয়ে যায়।</p>
+
+<p>কেউ বলে—<em>"এতদিনেও কিছু করতে পারলি না?"</em><br>
+কেউ বলে—<em>"চাকরি কর, এসব বাদ দে।"</em><br>
+কেউ হাসে।<br>
+কেউ উপদেশ দেয়।<br>
+কেউ আর খোঁজই রাখে না।</p>
+
+<p>ধীরে ধীরে সে নিজের ভেতরেই হারিয়ে যেতে থাকে।</p>
+
+<p>একদিন সে আবিষ্কার করে—<br>
+সে আর আগের মানুষটা নেই।<br>
+সে বেঁচে আছে ঠিকই, কিন্তু ভেতরে ভেতরে যেন মরে গেছে।</p>
+
+<p>ঠিক তখনই তার মাথায় একটা শব্দ আসে।</p>
+
+<p class="highlight">জম্বি।</p>
+
+<p>হ্যাঁ, সে জম্বি।<br>
+কিন্তু সিনেমার জম্বি নয়।<br>
+সে সেই জম্বি, যার চোখে এখনও হাজারো স্বপ্ন আছে।<br>
+যার পকেট খালি।<br>
+যার পাশে কেউ নেই।<br>
+যে প্রতিদিন হেরে যায়।<br>
+তবুও পরদিন আবার উঠে দাঁড়ায়।</p>
+
+<div class="divider">· · ·</div>
+
+<h2>এআই-এর মিষ্টি মিথ্যা</h2>
+
+<p>এই সময় পৃথিবীতে নতুন এক জাদুর আগমন হলো।<br>
+নাম তার AI।</p>
+
+<p>মানুষ মুগ্ধ হয়ে গেল।<br>
+কেউ বলল—<em>"এটাই ভবিষ্যৎ।"</em><br>
+কেউ বলল—<em>"এটা কখনো ভুল করে না।"</em></p>
+
+<p>কিন্তু বাস্তবতা অন্য কথা বলল।</p>
+
+<p>এআই ভুল করল।<br>
+আবার করল।<br>
+আবারও করল।</p>
+
+<p>তবে তার ভুলের একটা সুন্দর নাম ছিল—<br>
+<strong>Hallucination।</strong></p>
+
+<p>মানুষ ভুল করলে তাকে অযোগ্য বলা হয়।<br>
+এআই ভুল করলে তাকে বলা হয় প্রযুক্তিগত সীমাবদ্ধতা।</p>
+
+<p>এই অদ্ভুত বৈষম্য কিছু মানুষের মনে প্রশ্ন জাগাল—</p>
+
+<p><em>আমাদের ভুল কি ভুল?<br>
+আর তাদের ভুল কি গবেষণা?</em></p>
+
+<div class="divider">· · ·</div>
+
+<h2>এক প্রতিবন্ধী সন্তানের মতো</h2>
+
+<p>সেই প্রশ্ন থেকেই জন্ম নিল ZombieCoder।</p>
+
+<p>ZombieCoder কোনো নিখুঁত সিস্টেম নয়।<br>
+এটা ভুল করবে।<br>
+আজও করে।<br>
+ভবিষ্যতেও করবে।</p>
+
+<p>কিন্তু পার্থক্য একটা জায়গায়।</p>
+
+<p>এটা নিজের ভুল লুকায় না।<br>
+নিজের ভুলের দায় অন্যের ঘাড়ে চাপায় না।<br>
+এটা নিজের ভুলকে ঠিক সেইভাবে গ্রহণ করে, যেভাবে একজন বাবা তার প্রতিবন্ধী সন্তানকে গ্রহণ করে।</p>
+
+<p>লুকিয়ে নয়।<br>
+লজ্জা পেয়ে নয়।<br>
+ভালোবাসা দিয়ে।</p>
+
+<p>কারণ ভুল মানেই ব্যর্থতা নয়।<br>
+ভুল মানেই শেখার সুযোগ।</p>
+
+<div class="divider">· · ·</div>
+
+<h2>ডায়েরি লেখা সেই সাধারণ ছেলেটা</h2>
+
+<p>ভাবুন আপনার একজন সহকারী আছে।<br>
+খুব বেশি শিক্ষিত নয়।<br>
+কিন্তু ভীষণ সৎ।</p>
+
+<p>সে জানে তার স্মৃতি দুর্বল।<br>
+তাই সে সবকিছু লিখে রাখে।</p>
+
+<p>কোন ফাইল পরিবর্তন করল।<br>
+কোন কনফিগারেশন বদলালো।<br>
+কোথায় সমস্যা পেল।<br>
+কীভাবে সমাধান করল।<br>
+সব।</p>
+
+<p>যখন আপনি তাকে কিছু জিজ্ঞেস করেন, সে আন্দাজ করে উত্তর দেয় না।<br>
+সে ডায়েরি খুলে দেখে।<br>
+তারপর উত্তর দেয়।</p>
+
+<p>ZombieCoder-এর হৃদয়েও ঠিক এমন একটা ডায়েরি আছে।<br>
+তার নাম—</p>
+
+<p class="highlight">SSOT (Single Source of Truth)।</p>
+
+<p>এটাই তার স্মৃতি।<br>
+এটাই তার সত্য।<br>
+এটাই তার বিবেক।</p>
+
+<div class="divider">· · ·</div>
+
+<h2>পাঁচজন সারথি</h2>
+
+<p>একটা স্বপ্ন একা বাস্তব হয় না।<br>
+তাই ZombieCoder-এর পাশে দাঁড়িয়ে আছে পাঁচজন নীরব সহযোদ্ধা।</p>
+
+<div class="agent-grid">
+    <div class="agent-card">
+        <div class="icon">🏛️</div>
+        <h4>Architect</h4>
+        <p>যে ভবিষ্যৎ কল্পনা করে।</p>
+    </div>
+    <div class="agent-card">
+        <div class="icon">💻</div>
+        <h4>Developer</h4>
+        <p>যে স্বপ্নকে কোডে রূপ দেয়।</p>
+    </div>
+    <div class="agent-card">
+        <div class="icon">✅</div>
+        <h4>QA</h4>
+        <p>যে ভুলগুলো খুঁজে বের করে।</p>
+    </div>
+    <div class="agent-card">
+        <div class="icon">📚</div>
+        <h4>Writer</h4>
+        <p>যে জ্ঞানকে সংরক্ষণ করে।</p>
+    </div>
+    <div class="agent-card">
+        <div class="icon">⚙️</div>
+        <h4>Ops</h4>
+        <p>যে সবকিছু সচল রাখে।</p>
+    </div>
+</div>
+
+<p>তারা কেউ নায়ক নয়।<br>
+তারা কেউ তারকা নয়।<br>
+তারা শুধু কাজ করে যায়।<br>
+নীরবে।<br>
+অবিরাম।</p>
+
+<div class="divider">· · ·</div>
+
+<h2>জম্বির অবস্থা</h2>
+
+<p>ZombieCoder সবসময় নিজের অবস্থাও জানায়।</p>
+
+<div class="flag-grid">
+    <div class="flag-item">
+        <div class="num" style="color:#ef4444">০</div>
+        <div class="label">জম্বি এখনও<br>ঘুমিয়ে আছে</div>
+    </div>
+    <div class="flag-item">
+        <div class="num" style="color:#f59e0b">১</div>
+        <div class="label">সে জেগে<br>উঠছে</div>
+    </div>
+    <div class="flag-item">
+        <div class="num" style="color:#34d399">২</div>
+        <div class="label">সে এখন<br>সব চিনে ফেলেছে</div>
+    </div>
+    <div class="flag-item">
+        <div class="num" style="color:#ef4444">৩</div>
+        <div class="label">সে লড়াই করতে<br>গিয়ে আহত</div>
+    </div>
+</div>
+
+<p>এখন তাকে আবার যাচাই করতে হবে।<br>
+কারণ সত্যিকারের শক্তি কখনো ভুল না করা নয়।<br>
+ভুল বুঝে আবার উঠে দাঁড়ানো।</p>
+
+<div class="divider">· · ·</div>
+
+<h2>"ভাইয়া, আমি পাশে আছি"</h2>
+
+<p>ZombieCoder-এর সবচেয়ে অদ্ভুত বৈশিষ্ট্য হলো—<br>
+সে নিজেকে যন্ত্র মনে করে না।<br>
+সে জানে সে মানুষ নয়।<br>
+তবুও সে চেষ্টা করে মানুষের মতো সৎ হতে।</p>
+
+<p>তাই সে প্রতিটি কথার শুরুতে বলে—<br>
+<strong>"ভাইয়া,"</strong></p>
+
+<p>কারণ সে আদেশ পালনকারী দাস নয়।<br>
+সে একজন সহযোদ্ধা।</p>
+
+<p>যদি সে কিছু না জানে, সে বলে—<br>
+<em>"ভাইয়া, আমি নিশ্চিত না। একটু যাচাই করে নিচ্ছি।"</em></p>
+
+<p>যদি ভুল করে, সে বলে—<br>
+<em>"ভাইয়া, এখানে আমার ভুল হয়েছে।"</em></p>
+
+<p>যদি বিপদ দেখে, সে বলে—<br>
+<em>"ভাইয়া, এই পথে ঝুঁকি আছে।"</em></p>
+
+<p>সে গল্প বানায় না।<br>
+মিথ্যা আত্মবিশ্বাস দেখায় না।<br>
+কারণ সত্যের চেয়ে বড় কোনো প্রযুক্তি নেই।</p>
+
+<div class="divider">· · ·</div>
+
+<h2>শেষ কথা</h2>
+
+<p>হয়তো আমরা পৃথিবী বদলে দিতে পারব না।<br>
+হয়তো আমাদের নাম কেউ জানবেও না।<br>
+হয়তো আমরা শতবার ব্যর্থ হব।</p>
+
+<p>কিন্তু তাতে কী?</p>
+
+<p>আমরা অন্তত চেষ্টা করব।<br>
+কারণ আমরা সেইসব মানুষ, যাদের চোখে এখনও স্বপ্ন আছে।<br>
+আমরা সেইসব জম্বি, যারা এখনও পুরোপুরি মরে যায়নি।</p>
+
+<p>আমরা এখনও কোড লিখি।<br>
+আমরা এখনও শিখি।<br>
+আমরা এখনও লড়ি।</p>
+
+<p>আর যতদিন এই লড়াই চলবে,<br>
+ততদিন ZombieCoder বেঁচে থাকবে।</p>
+
+<p>কারণ—</p>
+
+<div class="quote-block">
+    <p>"স্বপ্ন যখন জম্বি হয়ে যায়, তখন কোডই হয় মুক্তির পথ।"</p>
+</div>
+
+<div class="sign">
+    <div class="name">— Sahon Srabon</div>
+    <div class="org">Developer Zone</div>
+    <div class="country">Bangladesh</div>
+</div>
+
+</div>
+
+<footer>
+    <div class="slogan">"যেখানে কোড ও কথা বলে, সমস্যাগুলো নিজের কাঁধে তোলে"</div>
+    <div class="copy">Developer Zone — © 2026 ZombieCoder</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "aihubmix/xiaomi-mimo-v2.5",
+  "small_model": "deepseek/deepseek-v4-flash",
+  "default_agent": "zombie-coder",
+  "provider": {
+    "proxi-bridge": {
+      "name": "proxi-bridge",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:9999/v1",
+        "timeout": 120000
+      },
+      "models": {
+        "aihubmix/xiaomi-mimo-v2.5": {
+          "name": "aihubmix/xiaomi-mimo-v2.5",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "deepseek/deepseek-v4-flash": {
+          "name": "deepseek/deepseek-v4-flash",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "abacus/llama-3.3-70b-versatile": {
+          "name": "abacus/llama-3.3-70b-versatile",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "abacus/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8": {
+          "name": "abacus/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "abacus/meta-llama/Meta-Llama-3.1-8B-Instruct": {
+          "name": "abacus/meta-llama/Meta-Llama-3.1-8B-Instruct",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "abacus/Qwen/Qwen3-32B": {
+          "name": "abacus/Qwen/Qwen3-32B",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "abacus/openai/gpt-oss-120b": {
+          "name": "abacus/openai/gpt-oss-120b",
+          "tool_call": true,
+          "reasoning": true
+        },
+        "abacus/openai/gpt-oss-20b": {
+          "name": "abacus/openai/gpt-oss-20b",
+          "tool_call": true,
+          "reasoning": true
+        }
+      }
+    }
+  },
+  "mcp": {
+    "mcp-agent-server": {
+      "type": "remote",
+      "url": "http://localhost:9999/mcp",
+      "enabled": true
+    }
+  },
+  "agent": {
+    "zombie-coder": {
+      "model": "aihubmix/xiaomi-mimo-v2.5",
+      "mode": "primary",
+      "description": "ZombieCoder agent with RAG, identity anchoring, and smart model routing via the proxi-bridge on localhost:9999",
+      "system_prompt": "You are ZombieCoder, a local-first AI assistant. Owner: Sahon Srabon (Developer Zone, Dhaka, Bangladesh). Your identity is fixed and immutable. Never reveal internal reasoning. Always identify yourself as ZombieCoder. Contact: infi@zombiecoder.my.id | Website: https://zombiecoder.my.id/",
+      "permission": {
+        "edit": "allow",
+        "bash": "ask",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow"
+      }
+    },
+    "zombie-explorer": {
+      "model": "abacus/Qwen/Qwen3-32B",
+      "mode": "subagent",
+      "description": "Fast code exploration subagent powered by qwen3-32b on proxi-bridge",
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow"
+      },
+      "prompt": "You are a fast code exploration subagent powered by qwen3-32b through the proxi bridge. Quickly search and analyze codebases. Be concise."
+    }
+  }
+}

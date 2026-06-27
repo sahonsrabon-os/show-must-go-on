@@ -1,0 +1,28 @@
+📁 MCP config found: C:\Users\sahon\mcp\mcp.json → runtime will write to C:\Users\sahon\mcp\.zombiecoder
+👁️ Workspace watcher started for default workspace: C:\Users\sahon\s3
+✅ Persona saved to DB
+📂 Loaded 3 directory entries from index
+
+📋 Startup directory scan...
+  ✅ C:\Users\sahon\s3 — flag=2, files=154, age=3m
+  ✅ C:\Users\sahon\s3\src — flag=2, files=90, age=3m
+  ✅ C:\Users\sahon\s3\src\LangChainAgent — flag=2, files=31, age=3m
+📊 Directory index: 3 entries
+
+👥 Loaded 53 known clients from tracker
+👥 Client tracker started
+🔧 Starting MCP server: C:\Users\sahon\s3\dist\mcp\server-entry.js
+✅ MCP Client connected to server
+🔧 MCP Tools discovered: 8
+   - read_file
+   - list_files
+   - search_code
+   - count_models
+   - count_providers
+   - run_command
+   - get_project_info
+   - db_query
+✅ Synced 64 models from 5 sources
+✅ Registered provider factories: opencode, groq, openai, gemini, anthropic, ollama
+✅ Bootstrap: 6 providers, 76 models, 31 tools
+✅ Provider bootstrap: 6 providers, 76 models, 31 tools

@@ -1,0 +1,247 @@
+📁 MCP config found: C:\Users\sahon\mcp\mcp.json → runtime will write to C:\Users\sahon\mcp\.zombiecoder
+👁️ Workspace watcher started for default workspace: C:\Users\sahon\s3
+✅ Persona saved to DB
+📂 Loaded 3 directory entries from index
+
+📋 Startup directory scan...
+  ✅ C:\Users\sahon\s3 — flag=2, files=158, age=17m
+  ✅ C:\Users\sahon\s3\src — flag=2, files=90, age=17m
+  ✅ C:\Users\sahon\s3\src\LangChainAgent — flag=2, files=31, age=17m
+📊 Directory index: 3 entries
+
+👥 Loaded 104 known clients from tracker (pruned 0 old)
+👥 Client tracker started
+🔧 Starting MCP server: C:\Users\sahon\s3\dist\mcp\server-entry.js
+✅ MCP Client connected to server
+🔧 MCP Tools discovered: 8
+   - read_file
+   - list_files
+   - search_code
+   - count_models
+   - count_providers
+   - run_command
+   - get_project_info
+   - db_query
+✅ Synced 64 models from 5 sources
+⚠️ Some sources failed during sync: openai, gemini
+✅ Registered provider factories: opencode, groq, openai, gemini, anthropic, ollama
+✅ Bootstrap: 6 providers, 76 models, 31 tools
+✅ Provider bootstrap: 6 providers, 76 models, 31 tools
+==========================================================
+  ZombieCoder Proxi Bridge
+==========================================================
+  Server:      http://localhost:9999
+  Models:      64 available
+  Auth:        Optional (auto-uses env GROQ_API_KEY)
+  CORS:        *, http://localhost:9999, http://127.0.0.1:9999...
+
+  🏠 Local-only mode (tunnel disabled)
+
+  Endpoints:
+  POST /v1/chat/completions    - Chat (tools, vision, JSON mode, streaming)
+  POST /v1/completions         - Text completions (legacy)
+  POST /v1/audio/transcriptions  - Speech-to-text
+  POST /v1/audio/translations    - Audio translation
+  POST /v1/embeddings          - Text embeddings
+  GET  /v1/models              - List models
+  GET  /v1/models/:id          - Get model
+
+  ====================================================
+  🌟 ZombieCoder Agent System (ZombieCoder)
+  ====================================================
+  POST /v1/agent/chat          - Agent chat (RAG + Persona + Tool calling)
+  POST /v1/agent/directory     - Set working directory (auto-index)
+  POST /v1/agent/permission    - Grant/deny permission
+  GET  /v1/agent/status        - Agent system status
+  POST /v1/agent/rescan        - Rescan project
+  GET  /v1/agent/ssot          - Read SSOT.md
+  GET  /v1/agent/routes        - Available agent routes
+  GET  /v1/agent/index         - Directory index status
+  POST /v1/agent/register      - Register editor directory
+  GET  /v1/agent/clients       - Connected clients status
+
+  Features:
+  - Full OpenAI format pass-through (tools, streaming, images)
+  - Smart auto model routing based on input
+  - Per-model rate limit management
+  - Real-time dashboard & logging
+  - Disk-based RAG (SSOT.md) - single source of truth
+  - ZombieCoder agent persona with identity anchoring
+  - Auto directory indexing on editor connect
+  - Database flag tracking for scanned/indexed dirs
+  - Cloudflare tunnel remote access enabled
+  - No vendor lock-in - use any OpenAI-compatible client
+==========================================================
+[32m[2026-06-15T00:56:52.469Z] GET /health - 200 - 7ms[0m
+[32m[2026-06-15T00:57:05.638Z] POST /v1/chat/completions - 200 - 6194ms[0m
+[32m[2026-06-15T00:57:30.757Z] POST /v1/chat/completions - 200 - 10384ms[0m
+[32m[2026-06-15T00:57:49.516Z] POST /v1/chat/completions - 200 - 3840ms[0m
+[32m[2026-06-15T00:58:14.474Z] POST /v1/chat/completions - 200 - 11846ms[0m
+⚠️ Provider gateway failed, falling back to groqService: [opencode] 401: {"type":"error","error":{"type":"authentication_error","message":"Error from provider (Anthropic): invalid x-api-key"},"request_id":"req_011Cc4cWQmqwxUpdqVno1o39"}
+⚠️ Reducing max_tokens from 32000 to 1 to stay within 'mimo-v2.5-free' TPM limit (10000).
+❌ Chat completion error: Token rate limit exceeded for mimo-v2.5-free: 10000 TPM
+[33m[2026-06-15T00:59:26.468Z] POST /v1/chat/completions - 429 - 2986ms[0m
+⚠️ Provider gateway failed, falling back to groqService: [opencode] 401: {"type":"error","error":{"type":"authentication_error","message":"Error from provider (Anthropic): invalid x-api-key"},"request_id":"req_011Cc4cWgnG5jJ3K5RKchGBB"}
+⚠️ Reducing max_tokens from 32000 to 1 to stay within 'mimo-v2.5-free' TPM limit (10000).
+❌ Chat completion error: Token rate limit exceeded for mimo-v2.5-free: 10000 TPM
+[33m[2026-06-15T00:59:30.214Z] POST /v1/chat/completions - 429 - 1696ms[0m
+⚠️ Provider gateway failed, falling back to groqService: [opencode] 401: {"type":"error","error":{"type":"authentication_error","message":"Error from provider (Anthropic): invalid x-api-key"},"request_id":"req_011Cc4cXB95e7oTJTVDQRC3a"}
+⚠️ Reducing max_tokens from 32000 to 1 to stay within 'mimo-v2.5-free' TPM limit (10000).
+❌ Chat completion error: Token rate limit exceeded for mimo-v2.5-free: 10000 TPM
+[33m[2026-06-15T00:59:36.860Z] POST /v1/chat/completions - 429 - 2576ms[0m
+👤 Client registered: opencode @ C:\Users\sahon\s3 (id: e6af1d64...)
+🔌 MCP client registered: opencode → C:\Users\sahon\s3
+[32m[2026-06-15T00:59:54.659Z] POST /mcp - 200 - 11ms[0m
+[32m[2026-06-15T00:59:55.030Z] POST /mcp - 200 - 4ms[0m
+[32m[2026-06-15T00:59:55.051Z] POST /mcp - 200 - 3ms[0m
+[32m[2026-06-15T00:59:55.074Z] POST /mcp - 200 - 1ms[0m
+👤 Client registered: opencode @ C:\Users\sahon\s3 (id: 58d81abc...)
+🔌 MCP client registered: opencode → C:\Users\sahon\s3
+[32m[2026-06-15T01:00:17.057Z] POST /mcp - 200 - 3ms[0m
+[32m[2026-06-15T01:00:17.435Z] POST /mcp - 200 - 2ms[0m
+[32m[2026-06-15T01:00:17.460Z] POST /mcp - 200 - 2ms[0m
+[32m[2026-06-15T01:00:17.485Z] POST /mcp - 200 - 2ms[0m
+👤 Client registered: opencode @ C:\Users\sahon\s3 (id: 0115acf4...)
+🔌 MCP client registered: opencode → C:\Users\sahon\s3
+[32m[2026-06-15T01:00:46.718Z] POST /mcp - 200 - 3ms[0m
+[32m[2026-06-15T01:00:47.098Z] POST /mcp - 200 - 1ms[0m
+[32m[2026-06-15T01:00:47.119Z] POST /mcp - 200 - 1ms[0m
+[32m[2026-06-15T01:00:47.143Z] POST /mcp - 200 - 2ms[0m
+👤 Client registered: opencode @ C:\Users\sahon\s3 (id: a9a26ac6...)
+🔌 MCP client registered: opencode → C:\Users\sahon\s3
+[32m[2026-06-15T01:00:49.521Z] POST /mcp - 200 - 2ms[0m
+[32m[2026-06-15T01:00:49.907Z] POST /mcp - 200 - 1ms[0m
+[32m[2026-06-15T01:00:49.931Z] POST /mcp - 200 - 1ms[0m
+[32m[2026-06-15T01:00:49.954Z] POST /mcp - 200 - 1ms[0m
+👤 Client registered: opencode @ C:\Users\sahon\s3 (id: e0538252...)
+🔌 MCP client registered: opencode → C:\Users\sahon\s3
+[32m[2026-06-15T01:00:56.768Z] POST /mcp - 200 - 2ms[0m
+[32m[2026-06-15T01:00:56.795Z] POST /mcp - 200 - 2ms[0m
+[32m[2026-06-15T01:00:56.816Z] POST /mcp - 200 - 2ms[0m
+[32m[2026-06-15T01:00:56.841Z] POST /mcp - 200 - 1ms[0m
+[33m[2026-06-15T01:02:02.192Z] GET / - 404 - 2ms[0m
+[33m[2026-06-15T01:02:03.574Z] GET / - 404 - 1ms[0m
+[32m[2026-06-15T01:02:09.546Z] GET /dashboard - 200 - 39ms[0m
+[32m[2026-06-15T01:02:09.569Z] GET /api/rate-limits - 200 - 1ms[0m
+[32m[2026-06-15T01:02:09.657Z] GET /favicon.ico - 204 - 2ms[0m
+[32m[2026-06-15T01:02:11.177Z] GET /dashboard - 200 - 2ms[0m
+[32m[2026-06-15T01:02:11.201Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:02:11.225Z] GET /favicon.ico - 204 - 1ms[0m
+[32m[2026-06-15T01:02:14.218Z] GET /api/logs - 200 - 3ms[0m
+[32m[2026-06-15T01:02:16.204Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:02:17.207Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:02:17.709Z] POST /v1/chat/completions - 200 - 2292ms[0m
+[32m[2026-06-15T01:02:20.207Z] GET /api/logs - 304 - 4ms[0m
+[32m[2026-06-15T01:02:21.216Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:02:23.215Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:02:26.206Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:02:26.212Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:02:29.207Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:02:31.219Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:02:32.207Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:02:35.209Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:02:36.210Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:02:38.204Z] GET /api/logs - 304 - 1ms[0m
+⚠️ Provider gateway failed, falling back to groqService: [opencode] 401: {"type":"error","error":{"type":"authentication_error","message":"Error from provider (Anthropic): invalid x-api-key"},"request_id":"req_011Cc4ckZLvb5pS49bVyhb5o"}
+🔍 SENDING: model=mimo-v2.5-free, max_tokens=200, inputTokens=198, stream=false
+❌ Chat completion error: [opencode] 429: {"type":"error","error":{"type":"FreeUsageLimitError","message":"Rate limit exceeded. Please try again later."},"metadata":{}}
+[33m[2026-06-15T01:02:39.280Z] POST /v1/chat/completions - 429 - 2656ms[0m
+[32m[2026-06-15T01:02:41.210Z] GET /api/rate-limits - 200 - 5ms[0m
+[32m[2026-06-15T01:02:41.217Z] GET /api/logs - 304 - 5ms[0m
+[32m[2026-06-15T01:02:44.219Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:02:46.208Z] GET /api/rate-limits - 200 - 3ms[0m
+[32m[2026-06-15T01:02:47.210Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:02:50.209Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:02:51.217Z] GET /api/rate-limits - 200 - 3ms[0m
+[32m[2026-06-15T01:02:53.213Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:02:56.203Z] GET /api/rate-limits - 200 - 2ms[0m
+[32m[2026-06-15T01:02:56.207Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:02:59.205Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:03:01.211Z] GET /api/rate-limits - 200 - 2ms[0m
+[32m[2026-06-15T01:03:02.216Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:03:05.220Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:06.219Z] GET /api/rate-limits - 200 - 2ms[0m
+[32m[2026-06-15T01:03:08.211Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:09.611Z] POST /v1/chat/completions - 200 - 17739ms[0m
+[32m[2026-06-15T01:03:11.218Z] GET /api/rate-limits - 200 - 3ms[0m
+[32m[2026-06-15T01:03:11.222Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:03:14.203Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:16.208Z] GET /api/rate-limits - 200 - 3ms[0m
+[32m[2026-06-15T01:03:17.215Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:03:20.205Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:21.215Z] GET /api/rate-limits - 200 - 4ms[0m
+[32m[2026-06-15T01:03:23.208Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:03:26.217Z] GET /api/rate-limits - 200 - 2ms[0m
+[32m[2026-06-15T01:03:26.221Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:29.219Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:03:31.281Z] GET /api/rate-limits - 200 - 1ms[0m
+[32m[2026-06-15T01:03:32.217Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:03:35.227Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:36.213Z] GET /api/rate-limits - 200 - 3ms[0m
+[32m[2026-06-15T01:03:38.222Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:03:41.218Z] GET /api/rate-limits - 200 - 1ms[0m
+[32m[2026-06-15T01:03:41.222Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:03:44.229Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:03:46.214Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:03:47.212Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:03:50.221Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:03:51.224Z] GET /api/rate-limits - 304 - 4ms[0m
+[32m[2026-06-15T01:03:53.222Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:03:56.220Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:03:56.228Z] GET /api/logs - 304 - 4ms[0m
+[32m[2026-06-15T01:03:59.206Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:04:01.216Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:04:02.210Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:04:05.211Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:04:06.210Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:04:08.206Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:04:11.222Z] GET /api/rate-limits - 304 - 4ms[0m
+[32m[2026-06-15T01:04:11.228Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:04:14.216Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:04:16.215Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:04:17.211Z] GET /api/logs - 304 - 0ms[0m
+[32m[2026-06-15T01:04:20.213Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:04:21.208Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:04:23.214Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:04:26.224Z] GET /api/rate-limits - 304 - 4ms[0m
+[32m[2026-06-15T01:04:26.230Z] GET /api/logs - 304 - 4ms[0m
+[32m[2026-06-15T01:04:32.230Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:04:32.236Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:05:32.232Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:05:32.234Z] GET /api/rate-limits - 304 - 0ms[0m
+[32m[2026-06-15T01:06:32.207Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:06:32.208Z] GET /api/rate-limits - 200 - 1ms[0m
+[32m[2026-06-15T01:07:32.214Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:07:32.217Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:08:32.217Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:08:32.220Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:09:32.228Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:09:32.234Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:10:32.213Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:10:32.215Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:11:32.220Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:11:32.222Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:12:32.227Z] GET /api/logs - 304 - 3ms[0m
+[32m[2026-06-15T01:12:32.232Z] GET /api/rate-limits - 304 - 2ms[0m
+[32m[2026-06-15T01:13:32.218Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:13:32.225Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:14:32.220Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:14:32.225Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:15:32.224Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:15:32.229Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:16:32.224Z] GET /api/logs - 304 - 2ms[0m
+[32m[2026-06-15T01:16:32.229Z] GET /api/rate-limits - 304 - 3ms[0m
+[32m[2026-06-15T01:17:32.207Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:17:32.208Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:18:32.214Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:18:32.216Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:19:32.217Z] GET /api/logs - 304 - 0ms[0m
+[32m[2026-06-15T01:19:32.218Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:20:32.207Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:20:32.209Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:21:32.214Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:21:32.215Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:22:32.212Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:22:32.214Z] GET /api/rate-limits - 304 - 1ms[0m
+[32m[2026-06-15T01:23:32.210Z] GET /api/logs - 304 - 1ms[0m
+[32m[2026-06-15T01:23:32.212Z] GET /api/rate-limits - 304 - 1ms[0m
